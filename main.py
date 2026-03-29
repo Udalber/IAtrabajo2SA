@@ -19,7 +19,6 @@ def crear_carpeta_resultados():
     """Crea carpeta de resultados si no existe."""
     if not os.path.exists('resultados'):
         os.makedirs('resultados')
-        print("Carpeta 'resultados' creada")
 
 
 def formatear_solucion(solucion: Dict[str, Any], caso_nombre: str, 
@@ -39,40 +38,56 @@ def formatear_solucion(solucion: Dict[str, Any], caso_nombre: str,
     estado = "[OK] FACTIBLE" if es_factible else "[NO] NO FACTIBLE"
     output.append("Estado factibilidad: " + estado)
     
-    output.append("\n" + "-"*70)
-    output.append("RUTA OPTIMA ENCONTRADA:")
-    output.append("-"*70)
-    
     rutas = solucion.get('rutas_secuencia', [])
-    for i, ruta in enumerate(rutas, 1):
+    num_transbordes_real = max(0, len(rutas) - 1)
+    
+    if num_transbordes_real > 0:
+        output.append(f"Transbordes en la ruta: {num_transbordes_real}")
+    
+    output.append("\n" + "-"*70)
+    
+    if len(rutas) == 0:
+        output.append("SIN RUTAS DISPONIBLES")
+    elif len(rutas) == 1:
+        output.append("RUTA SELECCIONADA:")
+        output.append("-"*70)
+        
+        ruta = rutas[0]
         parada_inicio = obtener_parada(ruta.get('parada_inicio'))
         parada_fin = obtener_parada(ruta.get('parada_destino'))
         nombre_parada_inicio = parada_inicio['nombre'] if parada_inicio else f"Parada {ruta.get('parada_inicio')}"
         nombre_parada_fin = parada_fin['nombre'] if parada_fin else f"Parada {ruta.get('parada_destino')}"
         
-        output.append(f"\n  [{i}] Ruta {ruta.get('id')} ({ruta.get('tipo', 'N/A')})")
-        output.append(f"      {nombre_parada_inicio} -> {nombre_parada_fin}")
-        output.append(f"      Distancia: {ruta.get('distancia_km', 0)} km")
-        output.append(f"      Costo: ${ruta.get('costo', 0)}")
-        output.append(f"      Tiempo: {ruta.get('tiempo_minutos', 0)} min")
-        output.append(f"      Ocupacion: {ruta.get('ocupacion', 0):.0%}")
+        output.append(f"\n  Ruta: {ruta.get('id')} ({ruta.get('tipo', 'N/A')})")
+        output.append(f"  {nombre_parada_inicio} -> {nombre_parada_fin}")
+        output.append(f"  Distancia: {ruta.get('distancia_km', 0)} km | Tiempo: {ruta.get('tiempo_minutos', 0)} min | Ocupacion: {ruta.get('ocupacion', 0):.0%}")
+    else:
+        output.append(f"SECUENCIA DE RUTAS ({len(rutas)} tramos):")
+        output.append("-"*70)
+        
+        for i, ruta in enumerate(rutas, 1):
+            parada_inicio = obtener_parada(ruta.get('parada_inicio'))
+            parada_fin = obtener_parada(ruta.get('parada_destino'))
+            nombre_parada_inicio = parada_inicio['nombre'] if parada_inicio else f"Parada {ruta.get('parada_inicio')}"
+            nombre_parada_fin = parada_fin['nombre'] if parada_fin else f"Parada {ruta.get('parada_destino')}"
+            
+            output.append(f"\n  [{i}] {ruta.get('id')} ({ruta.get('tipo', 'N/A')})")
+            output.append(f"      {nombre_parada_inicio} -> {nombre_parada_fin}")
+            output.append(f"      {ruta.get('distancia_km', 0)} km | {ruta.get('tiempo_minutos', 0)} min | Ocupacion: {ruta.get('ocupacion', 0):.0%}")
+            
+            if i < len(rutas):
+                output.append(f"      |TRANSBORDO|")
     
     output.append("\n" + "-"*70)
-    output.append("METRICAS DE LA SOLUCION:")
+    output.append("METRICAS:")
     output.append("-"*70)
-    output.append(f"Distancia total: {solucion.get('distancia_total_km', 0):.1f} km")
-    output.append(f"Costo total: ${solucion.get('costo_total', 0):,}")
-    output.append(f"Tiempo total: {solucion.get('tiempo_total_minutos', 0):.0f} minutos")
-    output.append(f"Numero de transbordes: {solucion.get('num_transbordes', 0)}")
-    output.append(f"Funcion objetivo (Z): {solucion.get('Z', 0):.2f}")
+    output.append(f"Distancia: {solucion.get('distancia_total_km', 0):.1f} km")
+    output.append(f"Costo: ${solucion.get('costo_total', 0):,.0f}")
+    output.append(f"Tiempo: {solucion.get('tiempo_total_minutos', 0):.0f} min")
+    output.append(f"Z (función objetivo): {solucion.get('Z', 0):.2f}")
+    output.append(f"Calidad: {'EXCELENTE' if solucion.get('Z', 0) < 1600 else 'BUENA' if solucion.get('Z', 0) < 2900 else 'ACEPTABLE'}")
     
-    output.append("\n" + "-"*70)
-    output.append("INFORMACION SA:")
-    output.append("-"*70)
-    output.append(f"Iteraciones ejecutadas: {solucion.get('iteraciones_SA', 'N/A')}")
-    output.append(f"Mejora vs inicial: {solucion.get('mejora_pct', 'N/A')}%")
-    
-    output.append("\n" + "="*70 + "\n")
+    output.append("\n" + "="*70)
     
     return '\n'.join(output)
 
@@ -197,11 +212,11 @@ def main():
     
     # Casos de uso
     casos = [
-        ('Caso 1: Ruta Directa', CASOS_PRUEBA['caso_1_directo']),
-        ('Caso 2: Con Transbordo', CASOS_PRUEBA['caso_2_transbordo']),
-        ('Caso 3: Hora Pico', CASOS_PRUEBA['caso_3_hora_pico']),
-        ('Caso 4: Obra Bloqueando', CASOS_PRUEBA['caso_4_obra']),
-        ('Caso 5: Ruta Sur', CASOS_PRUEBA['caso_5_sur']),
+        ('Caso 1', CASOS_PRUEBA['caso_1']),
+        ('Caso 2', CASOS_PRUEBA['caso_2']),
+        ('Caso 3', CASOS_PRUEBA['caso_3']),
+        ('Caso 4', CASOS_PRUEBA['caso_4']),
+        ('Caso 5', CASOS_PRUEBA['caso_5']),
     ]
     
     # Ejecutar casos
@@ -256,10 +271,8 @@ def main():
     
     print("\n" + "="*70)
     print("EJECUCION COMPLETADA")
-    print(f"Casos ejecutados: {len(casos)}")
-    print(f"Exitosos: {exitosos}/{len(casos)}")
-    print(f"Factibles: {factibles}/{exitosos}")
-    print("="*70 + "\n")
+    print(f"Casos: {len(casos)} | Exitosos: {exitosos} | Factibles: {factibles}")
+    print("="*70)
 
 
 if __name__ == '__main__':

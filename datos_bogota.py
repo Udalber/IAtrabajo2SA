@@ -495,40 +495,40 @@ def simular_ocupacion_hora_pico(ruta_id, hora: str) -> float:
 # ===== DATOS DE EJEMPLO PARA PRUEBAS =====
 
 CASOS_PRUEBA = {
-    'caso_1_directo': {
+    'caso_1': {
         'punto_A': 1,
         'punto_B': 6,
         'fecha': '2026-03-30',
         'hora_salida': '06:45',
-        'descripcion': 'Ruta directa Suba → Centro (sin transbordo si es posible)'
+        'descripcion': 'Suba a Centro Comercial'
     },
-    'caso_2_transbordo': {
+    'caso_2': {
         'punto_A': 1,
         'punto_B': 18,
         'fecha': '2026-03-30',
         'hora_salida': '06:30',
-        'descripcion': 'Ruta con transbordo obligatorio (norte → centro)'
+        'descripcion': 'Suba a Estacion Central'
     },
-    'caso_3_hora_pico': {
+    'caso_3': {
         'punto_A': 2,
         'punto_B': 5,
         'fecha': '2026-03-30',
         'hora_salida': '07:15',
-        'descripcion': 'En hora pico, ocupación máxima, esperar buses'
+        'descripcion': 'Calle 80 a Carrera 7 - 50'
     },
-    'caso_4_obra': {
+    'caso_4': {
         'punto_A': 1,
         'punto_B': 5,
         'fecha': '2026-03-30',
         'hora_salida': '06:50',
-        'descripcion': 'Obra Séptima 121-119 bloqueando, usar ruta alternativa'
+        'descripcion': 'Suba a Carrera 7 - 50'
     },
-    'caso_5_sur': {
+    'caso_5': {
         'punto_A': 12,
         'punto_B': 13,
         'fecha': '2026-03-30',
         'hora_salida': '07:30',
-        'descripcion': 'Ruta sur → sur (Kennedy → Portal Sur)'
+        'descripcion': 'Kennedy a Portal Sur'
     },
 }
 

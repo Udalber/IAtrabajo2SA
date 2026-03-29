@@ -321,7 +321,13 @@ class SimulatedAnnealing:
         
         hora_llegada = sumar_minutos_a_hora(hora_salida, tiempo_total)
         distancia_total = calcular_distancia_total({'rutas_secuencia': rutas})
-        costo_total = sum(r.get('costo', TARIFA_PASAJE_INTEGRADO_2026_COP) for r in rutas)
+        
+        # Usar la lógica correcta de tarifa Tullave
+        num_transbordes = len(rutas) - 1
+        if num_transbordes <= 1:
+            costo_total = TARIFA_PASAJE_INTEGRADO_2026_COP  # 1 pasaje (transbordo gratis)
+        else:
+            costo_total = num_transbordes * TARIFA_PASAJE_INTEGRADO_2026_COP
         
         solucion = {
             'punto_A': punto_A,
@@ -375,9 +381,17 @@ class SimulatedAnnealing:
         solucion['tiempo_total_minutos'] = tiempo_total
         solucion['hora_llegada'] = sumar_minutos_a_hora(hora_salida, tiempo_total)
         solucion['distancia_total_km'] = calcular_distancia_total(solucion)
-        solucion['costo_total'] = sum(
-            r.get('costo', TARIFA_PASAJE_INTEGRADO_2026_COP) for r in rutas
-        )
+        
+        # Calcular num_transbordes basado en len(rutas_secuencia)
+        num_transbordes = max(0, len(rutas) - 1)
+        solucion['num_transbordes'] = num_transbordes
+        
+        # Calcular costo basado en num_transbordes
+        if num_transbordes <= 1:
+            costo_total = TARIFA_PASAJE_INTEGRADO_2026_COP  # Transbordo gratis
+        else:
+            costo_total = num_transbordes * TARIFA_PASAJE_INTEGRADO_2026_COP
+        solucion['costo_total'] = costo_total
 
 
 

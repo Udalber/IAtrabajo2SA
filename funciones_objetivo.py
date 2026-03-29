@@ -66,31 +66,34 @@ def calcular_penalizacion_tiempo(hora_llegada: str, hora_limite: str = '08:00') 
 
 def calcular_costo_total(solucion: Dict[str, Any]) -> float:
     """
-    Calcula costo total de la solución.
+    Calcula costo total de la solución (sistema Tullave de Bogotá).
     
-    Suma costos de todas las rutas + cargo extra por transbordo (si aplica).
-    En Bogotá, el primer transbordo es gratis con Tullave.
-    A partir del segundo transbordo, se asume un pasaje adicional a tarifa 2026.
+    En Bogotá 2026 con Tullave (tarjeta integrada):
+    - 0 transbordos: 1 pasaje = $3.550
+    - 1 transbordo (GRATIS dentro de 2 horas): 1 pasaje = $3.550
+    - 2+ transbordos: se cobra desde el segundo
+    
+    Fórmula:
+      - Si num_transbordes <= 1: 1 pasaje (transbordo gratis)
+      - Si num_transbordes >= 2: num_transbordes pasajes
     
     Args:
-        solucion: Dict con 'rutas_secuencia' y 'num_transbordes'
+        solucion: Dict con 'num_transbordes'
     
     Returns:
         Costo total en pesos
     """
-    rutas = solucion.get('rutas_secuencia', [])
     num_transbordes = solucion.get('num_transbordes', 0)
     
-    # Sumar costo de todas las rutas
-    costo_base = sum(ruta.get('costo', TARIFA_PASAJE_INTEGRADO_2026_COP) for ruta in rutas)
+    # En Tullave, el primer transbordo es GRATIS
+    if num_transbordes <= 1:
+        # 0 transbordos O 1 transbordo gratis = 1 pasaje
+        num_pasajes = 1
+    else:
+        # 2+ transbordos: pagan por los extras
+        num_pasajes = num_transbordes
     
-    # En hora pico con transbordo, puede haber penalización de tiempo
-    costo_transbordo = 0
-    if num_transbordes > 1:
-        # A partir del segundo transbordo, cobran de nuevo
-        costo_transbordo = (num_transbordes - 1) * TARIFA_PASAJE_INTEGRADO_2026_COP
-    
-    costo_total = costo_base + costo_transbordo
+    costo_total = num_pasajes * TARIFA_PASAJE_INTEGRADO_2026_COP
     
     return costo_total
 
