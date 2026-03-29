@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+
+# Entornos virtuales (si se crean aquí por error)
+venv/
+.venv/
+
+# Salidas locales opcionales (descomenta si no quieres versionar el reporte generado)
+# resultados/pruebas.txt

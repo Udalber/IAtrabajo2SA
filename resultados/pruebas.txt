@@ -1,0 +1,239 @@
+======================================================================
+REPORTE DE EJECUCIÓN - SISTEMA INTELIGENTE DE ENRUTAMIENTO
+======================================================================
+Fecha ejecución: 2026-03-29 08:24:37
+Total casos ejecutados: 5
+Casos exitosos: 5/5
+Soluciones factibles: 5/5
+
+======================================================================
+DETALLE POR CASO:
+======================================================================
+
+Caso 1: Ruta Directa:
+  [OK] Exitoso
+  - Z: 2844.20
+  - Factible: SI
+  - Mejora: 0.0%
+  - Iteraciones: 6750
+
+Caso 2: Con Transbordo:
+  [OK] Exitoso
+  - Z: 2843.48
+  - Factible: SI
+  - Mejora: 0.0%
+  - Iteraciones: 6750
+
+Caso 3: Hora Pico:
+  [OK] Exitoso
+  - Z: 2843.04
+  - Factible: SI
+  - Mejora: 0.0%
+  - Iteraciones: 6750
+
+Caso 4: Obra Bloqueando:
+  [OK] Exitoso
+  - Z: 2843.88
+  - Factible: SI
+  - Mejora: 0.0%
+  - Iteraciones: 6750
+
+Caso 5: Ruta Sur:
+  [OK] Exitoso
+  - Z: 1421.28
+  - Factible: SI
+  - Mejora: 0.0%
+  - Iteraciones: 6750
+
+======================================================================
+FIN DEL REPORTE
+======================================================================
+
+======================================================================
+DETALLE COMPLETO DE SOLUCIONES:
+======================================================================
+
+======================================================================
+CASO: Caso 1: Ruta Directa
+======================================================================
+
+ORIGEN -> DESTINO: Suba -> Centro Comercial
+Hora salida: 06:45
+Hora llegada: 07:23
+Estado factibilidad: [OK] FACTIBLE
+
+----------------------------------------------------------------------
+RUTA OPTIMA ENCONTRADA:
+----------------------------------------------------------------------
+
+  [1] Ruta TM-A (TransMilenio)
+      Carrera 7 - 100 -> Centro Comercial
+      Distancia: 7.0 km
+      Costo: $3550
+      Tiempo: 13 min
+      Ocupacion: 90%
+
+  [2] Ruta 101 (SITP_zonal)
+      Suba -> Calle 80
+      Distancia: 3.5 km
+      Costo: $3550
+      Tiempo: 15 min
+      Ocupacion: 60%
+
+----------------------------------------------------------------------
+METRICAS DE LA SOLUCION:
+----------------------------------------------------------------------
+Distancia total: 10.5 km
+Costo total: $7,100
+Tiempo total: 38 minutos
+Numero de transbordes: 1
+Funcion objetivo (Z): 2844.20
+
+----------------------------------------------------------------------
+INFORMACION SA:
+----------------------------------------------------------------------
+Iteraciones ejecutadas: 6750
+Mejora vs inicial: 0.0%
+
+======================================================================
+
+======================================================================
+CASO: Caso 2: Con Transbordo
+======================================================================
+
+ORIGEN -> DESTINO: Suba -> Estación Centrale
+Hora salida: 06:30
+Hora llegada: 07:08
+Estado factibilidad: [OK] FACTIBLE
+
+----------------------------------------------------------------------
+RUTA OPTIMA ENCONTRADA:
+----------------------------------------------------------------------
+
+  [1] Ruta TM-B (TransMilenio)
+      Carrera 15 Centro -> Estación Centrale
+      Distancia: 4.5 km
+      Costo: $3550
+      Tiempo: 10 min
+      Ocupacion: 82%
+
+----------------------------------------------------------------------
+METRICAS DE LA SOLUCION:
+----------------------------------------------------------------------
+Distancia total: 8.7 km
+Costo total: $7,100
+Tiempo total: 38 minutos
+Numero de transbordes: 1
+Funcion objetivo (Z): 2843.48
+
+----------------------------------------------------------------------
+INFORMACION SA:
+----------------------------------------------------------------------
+Iteraciones ejecutadas: 6750
+Mejora vs inicial: 0.0%
+
+======================================================================
+
+======================================================================
+CASO: Caso 3: Hora Pico
+======================================================================
+
+ORIGEN -> DESTINO: Calle 80 -> Carrera 7 - 50
+Hora salida: 07:15
+Hora llegada: 07:47
+Estado factibilidad: [OK] FACTIBLE
+
+----------------------------------------------------------------------
+RUTA OPTIMA ENCONTRADA:
+----------------------------------------------------------------------
+
+  [1] Ruta 103 (SITP_alimentadora)
+      Calle 80 -> Carrera 7 - 100
+      Distancia: 2.1 km
+      Costo: $3550
+      Tiempo: 10 min
+      Ocupacion: 80%
+
+----------------------------------------------------------------------
+METRICAS DE LA SOLUCION:
+----------------------------------------------------------------------
+Distancia total: 7.6 km
+Costo total: $7,100
+Tiempo total: 32 minutos
+Numero de transbordes: 1
+Funcion objetivo (Z): 2843.04
+
+----------------------------------------------------------------------
+INFORMACION SA:
+----------------------------------------------------------------------
+Iteraciones ejecutadas: 6750
+Mejora vs inicial: 0.0%
+
+======================================================================
+
+======================================================================
+CASO: Caso 4: Obra Bloqueando
+======================================================================
+
+ORIGEN -> DESTINO: Suba -> Carrera 7 - 50
+Hora salida: 06:50
+Hora llegada: 07:30
+Estado factibilidad: [OK] FACTIBLE
+
+----------------------------------------------------------------------
+RUTA OPTIMA ENCONTRADA:
+----------------------------------------------------------------------
+
+----------------------------------------------------------------------
+METRICAS DE LA SOLUCION:
+----------------------------------------------------------------------
+Distancia total: 9.7 km
+Costo total: $7,100
+Tiempo total: 40 minutos
+Numero de transbordes: 1
+Funcion objetivo (Z): 2843.88
+
+----------------------------------------------------------------------
+INFORMACION SA:
+----------------------------------------------------------------------
+Iteraciones ejecutadas: 6750
+Mejora vs inicial: 0.0%
+
+======================================================================
+
+======================================================================
+CASO: Caso 5: Ruta Sur
+======================================================================
+
+ORIGEN -> DESTINO: Kennedy -> Portal Sur
+Hora salida: 07:30
+Hora llegada: 07:46
+Estado factibilidad: [OK] FACTIBLE
+
+----------------------------------------------------------------------
+RUTA OPTIMA ENCONTRADA:
+----------------------------------------------------------------------
+
+  [1] Ruta 106 (SITP_zonal)
+      Kennedy -> Portal Sur
+      Distancia: 3.2 km
+      Costo: $3550
+      Tiempo: 16 min
+      Ocupacion: 70%
+
+----------------------------------------------------------------------
+METRICAS DE LA SOLUCION:
+----------------------------------------------------------------------
+Distancia total: 3.2 km
+Costo total: $3,550
+Tiempo total: 16 minutos
+Numero de transbordes: 0
+Funcion objetivo (Z): 1421.28
+
+----------------------------------------------------------------------
+INFORMACION SA:
+----------------------------------------------------------------------
+Iteraciones ejecutadas: 6750
+Mejora vs inicial: 0.0%
+
+======================================================================
